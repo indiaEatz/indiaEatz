@@ -79,6 +79,11 @@ transition: 0.3s;
 border-color: #f47700;
 box-shadow: 0 0 5px rgba(244, 119, 0, 0.25);
 }
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
 
 /* .register-btn {
 width: 100%;

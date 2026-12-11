@@ -96,6 +96,11 @@ color: #49301f;
 color: #f47700;
 text-decoration: none;
 }
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
 
 /* .login-btn {
 width: 100%;
