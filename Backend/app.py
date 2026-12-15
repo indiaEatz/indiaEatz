@@ -1,27 +1,53 @@
+
 from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
+
 from config import Config
 from models import db
 from auth import auth_bp, bcrypt
 
+# Categories API import
+from app.categories.category_routes import category_bp
+
+
+# Create Flask application
 app = Flask(__name__)
+
+# Load configuration
 app.config.from_object(Config)
 
-CORS(app)  # lets your React app call the API
+
+# Initialize extensions
+CORS(app)
 db.init_app(app)
 bcrypt.init_app(app)
-JWTManager(app)
+jwt = JWTManager(app)
+
+
+# Register Blueprints
 app.register_blueprint(auth_bp)
+
+app.register_blueprint(
+    category_bp,
+    url_prefix="/api/categories"
+)
+
+
+# Home route
 @app.route("/")
 def home():
-    # Data base connection
     return {
+        "success": True,
         "message": "IndiaEatZ Backend is Running Successfully!"
     }
-with app.app_context():
-    db.create_all() 
-    # fine for development; use Flask-Migrate later
 
+
+# Create database tables
+with app.app_context():
+    db.create_all()
+
+
+# Run Flask server
 if __name__ == "__main__":
     app.run(debug=True)
