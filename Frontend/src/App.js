@@ -15,6 +15,7 @@ import Cart from "./pages/cart/cart";
 import Checkout from "./pages/checkout/checkout";
 import OrderHistory from "./pages/order-history/order-history";
 import Wishlist from "./pages/wishlist/wishlist";
+import Footer from "./components/footer/footer";
 
 import { CartProvider } from "./context/cart-context";
 
@@ -37,6 +38,7 @@ function App() {
           <Route path="/order-history" element={<OrderHistory />} />
           <Route path="/wishlist" element={<Wishlist />} />
         </Routes>
+        <Footer />
       </BrowserRouter>
     </CartProvider>
   );
