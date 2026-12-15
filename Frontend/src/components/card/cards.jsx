@@ -3,17 +3,17 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/cart-context";
 import "./cards.css";
-import card1 from "../../assets/images/card1.png";
-import card2 from "../../assets/images/card2.png";
-import card3 from "../../assets/images/card3.png";
-import card4 from "../../assets/images/card4.png";
+import veg1 from "../../assets/images/veg1.png";
+import veg2 from "../../assets/images/veg2.png";
+import veg3 from "../../assets/images/veg3.png";
+import veg4 from "../../assets/images/veg4.png";
 
 const cardData = [
   {
     id: 1,
-    title: "Delicious Cake",
-    description: "Freshly baked cake with delicious toppings.",
-    image: card1,
+    title: "Royal Indian Thali ",
+    description: " A delicious combo of traditional curries, dal, rice, and roti.",
+    image: veg1,
     price: 450,
     originalPrice: 550,
     brand: "IndiaEatz Collection",
@@ -22,9 +22,9 @@ const cardData = [
   },
   {
     id: 2,
-    title: "Crispy Delights",
-    description: "Enjoy crunchy snacks bursting with authentic Indian flavors.",
-    image: card2,
+    title: "Flavorful Veg Fried Rice ",
+    description: "Aromatic rice tossed with fresh vegetables and spices.",
+    image: veg2,
     price: 180,
     originalPrice: 220,
     brand: "IndiaEatz Collection",
@@ -33,9 +33,9 @@ const cardData = [
   },
   {
     id: 3,
-    title: "Veg Specials",
-    description: "Fresh and flavorful vegetarian dishes made with love.",
-    image: card3,
+    title: " Creamy Paneer Delight ",
+    description: "Soft paneer cubes cooked in a rich, creamy, and flavorful Indian gravy.",
+    image: veg3,
     price: 250,
     originalPrice: 300,
     brand: "IndiaEatz Collection",
@@ -44,9 +44,9 @@ const cardData = [
   },
   {
     id: 4,
-    title: "Aromatic Biryani",
-    description: "Aromatic biryani made with rich spices and irresistible flavors.",
-    image: card4,
+    title: "Classic Chole Bhature",
+    description: "Spicy Punjabi-style chickpea curry served with hot, fluffy, golden bhature.",
+    image: veg4,
     price: 350,
     originalPrice: 420,
     brand: "IndiaEatz Collection",
@@ -63,15 +63,9 @@ function Cards() {
     isWishlisted,
   } = useCart();
 
-  const viewDetails = (product) => {
-    navigate("/card-detail", {
-      state: { product },
-    });
-  };
-
   return (
     <section className="cards-section">
-      <h2 className="cards-heading">Our Special Menu</h2>
+      <h2 className="cards-heading">VEG Special</h2>
 
       <p className="cards-subtitle">
         Discover something delicious for every craving.
@@ -108,20 +102,41 @@ function Cards() {
 
               <p>{card.description}</p>
 
-              <button
-                className="card-button"
-                onClick={() => viewDetails(card)}
-              >
-                Explore More
-              </button>
-            </div>
+              <div className="card-rating">
+                <span className="rating-badge">
+                  ★ {card.rating}
+                </span>
+
+                <span className="review-count">
+                  {card.reviews}+ Reviews
+                </span>
+              </div>
+              <div className="card-price">
+                <span className="current-price">
+                  ₹{card.price}
+                </span>
+
+                <span className="original-price">
+                  ₹{card.originalPrice}
+                </span>
+              </div>
+           </div>
 
           </div>
         ))}
       </div>
 
+      <div className="cards-footer">
+        <button
+          className="view-all-btn"
+          onClick={() => navigate("/menu")}
+        >
+          Explore More →
+        </button>
+      </div>
 
-    </section>
+
+    </section >
   );
 }
 
