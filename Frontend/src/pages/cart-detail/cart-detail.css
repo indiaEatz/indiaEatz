@@ -125,7 +125,7 @@
 .original-price {
   color: #878787;
   text-decoration: line-through;
-  margin-right: 12px;
+  /* margin-right: 12px; */
 }
 
 .price-section h2 {

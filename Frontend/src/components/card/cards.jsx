@@ -23,7 +23,7 @@ const cardData = [
   {
     id: 1,
     title: "Royal Indian Thali ",
-    description: " A delicious combo of traditional curries, dal, rice, and roti.",
+    description: " A delicious combo of traditional curries, dal, rice, and roti.A delicious combo of tradi",
     image: veg1,
     price: 450,
     originalPrice: 550,
@@ -68,95 +68,95 @@ const cardData = [
 
 const nonVegData = [
   {
-  id: 5,
-  title: "Chicken Curry",
-  description: "Tender chicken cooked in a traditional Indian spiced gravy.",
-  image: nonv1,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 5,
+    title: "Chicken Curry",
+    description: "Tender chicken cooked in a traditional Indian spiced gravy.",
+    image: nonv1,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   },
   {
-  id: 6,
-  title: " Chicken Biryani",
-  description: "Fragrant basmati rice layered with spicy chicken and aromatic herbs.",
-  image: nonv2,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 6,
+    title: " Chicken Biryani",
+    description: "Fragrant basmati rice layered with spicy chicken and aromatic herbs.",
+    image: nonv2,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   },
   {
-  id: 7,
-  title: "Tandoori Chicken Tikka",
-  description: "Juicy grilled chicken marinated with Indian spices.",
-  image: nonv3,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 7,
+    title: "Tandoori Chicken Tikka",
+    description: "Juicy grilled chicken marinated with Indian spices.",
+    image: nonv3,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   },
   {
-  id: 8,
-  title: "Authentic Fish Curry",
-  description: "Fresh fish cooked in spicy traditional Indian masala.",
-  image: nonv4,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 8,
+    title: "Authentic Fish Curry",
+    description: "Fresh fish cooked in spicy traditional Indian masala.",
+    image: nonv4,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   }
 ];
 
-const fastFoodData= [
+const fastFoodData = [
   {
-  id: 9,
-  title: "Veg Manchurian",
-  description: "Crispy vegetable balls tossed in spicy, tangy Indo-Chinese sauce.",
-  image: fast1,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 9,
+    title: "Veg Manchurian",
+    description: "Crispy vegetable balls tossed in spicy, tangy Indo-Chinese sauce.",
+    image: fast1,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   },
   {
-  id: 10,
-  title: "Street Style Hakka Noodles",
-  description: "Delicious noodles stir-fried with fresh vegetables and savory sauces.",
-  image: fast2,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 10,
+    title: "Street Style Hakka Noodles",
+    description: "Delicious noodles stir-fried with fresh vegetables and savory sauces.",
+    image: fast2,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   },
   {
-  id: 11,
-  title: "Cheesy Supreme Burger",
-  description: "Soft burger layered with cheese, fresh lettuce, and special sauce.",
-  image: fast3,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 11,
+    title: "Cheesy Supreme Burger",
+    description: "Soft burger layered with cheese, fresh lettuce, and special sauce.",
+    image: fast3,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   },
   {
-  id: 12,
-  title: "Italian Garden Pizza",
-  description: "Cheesy pizza topped with fresh vegetables, olives, tomatoes, and herbs.",
-  image: fast4,
-  price: 350,
-  originalPrice: 420,
-  brand: "IndiaEatz Collection",
-  rating: 4.6,
-  reviews: 710,
+    id: 12,
+    title: "Italian Garden Pizza",
+    description: "Cheesy pizza topped with fresh vegetables, olives, tomatoes, and herbs.",
+    image: fast4,
+    price: 350,
+    originalPrice: 420,
+    brand: "IndiaEatz Collection",
+    rating: 4.6,
+    reviews: 710,
   }
 ];
 
@@ -189,39 +189,53 @@ function FoodSection({ title, data }) {
 
               <button
                 type="button"
-                className={`wishlist-btn ${
-                  isWishlisted(card.id) ? "active" : ""
-                }`}
+                className={`wishlist-btn ${isWishlisted(card.id) ? "active" : ""
+                  }`}
                 onClick={() => toggleWishlist(card)}
               >
                 ♥
               </button>
             </div>
-
+                
             <div className="card-content">
               <h3>{card.title}</h3>
 
-              <p>{card.description}</p>
+              <p className="card-des">{card.description}</p>
 
               <div className="card-rating">
-                <span className="rating-badge">
+                <div>
+                   <span className="rating-badge">
                   ★ {card.rating}
                 </span>
 
                 <span className="review-count">
                   {card.reviews}+ Reviews
                 </span>
+
+                </div>
+
+
+                <div className="card-price">
+                  <span className="current-price">
+                    ₹{card.price}
+                  </span>
+
+                  <span className="original-price">
+                    ₹{card.originalPrice}
+                  </span>
+                </div>
+
               </div>
 
-              <div className="card-price">
-                <span className="current-price">
-                  ₹{card.price}
-                </span>
+              {/* <div className="card-price">
+                  <span className="current-price">
+                    ₹{card.price}
+                  </span>
 
-                <span className="original-price">
-                  ₹{card.originalPrice}
-                </span>
-              </div>
+                  <span className="original-price">
+                    ₹{card.originalPrice}
+                  </span>
+                </div> */}
             </div>
 
           </div>
