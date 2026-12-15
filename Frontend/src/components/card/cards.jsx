@@ -8,6 +8,17 @@ import veg2 from "../../assets/images/veg2.png";
 import veg3 from "../../assets/images/veg3.png";
 import veg4 from "../../assets/images/veg4.png";
 
+import nonv1 from "../../assets/images/nonv1.png";
+import nonv2 from "../../assets/images/nonv2.png";
+import nonv3 from "../../assets/images/nonv3.png";
+import nonv4 from "../../assets/images/nonv4.png";
+
+import fast1 from "../../assets/images/fast1.png";
+import fast2 from "../../assets/images/fast2.png";
+import fast3 from "../../assets/images/fast3.png";
+import fast4 from "../../assets/images/fast4.png";
+
+
 const cardData = [
   {
     id: 1,
@@ -55,24 +66,118 @@ const cardData = [
   },
 ];
 
-function Cards() {
-  const navigate = useNavigate();
+const nonVegData = [
+  {
+  id: 5,
+  title: "Chicken Curry",
+  description: "Tender chicken cooked in a traditional Indian spiced gravy.",
+  image: nonv1,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  },
+  {
+  id: 6,
+  title: " Chicken Biryani",
+  description: "Fragrant basmati rice layered with spicy chicken and aromatic herbs.",
+  image: nonv2,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  },
+  {
+  id: 7,
+  title: "Tandoori Chicken Tikka",
+  description: "Juicy grilled chicken marinated with Indian spices.",
+  image: nonv3,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  },
+  {
+  id: 8,
+  title: "Authentic Fish Curry",
+  description: "Fresh fish cooked in spicy traditional Indian masala.",
+  image: nonv4,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  }
+];
 
-  const {
-    toggleWishlist,
-    isWishlisted,
-  } = useCart();
+const fastFoodData= [
+  {
+  id: 9,
+  title: "Veg Manchurian",
+  description: "Crispy vegetable balls tossed in spicy, tangy Indo-Chinese sauce.",
+  image: fast1,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  },
+  {
+  id: 10,
+  title: "Street Style Hakka Noodles",
+  description: "Delicious noodles stir-fried with fresh vegetables and savory sauces.",
+  image: fast2,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  },
+  {
+  id: 11,
+  title: "Cheesy Supreme Burger",
+  description: "Soft burger layered with cheese, fresh lettuce, and special sauce.",
+  image: fast3,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  },
+  {
+  id: 12,
+  title: "Italian Garden Pizza",
+  description: "Cheesy pizza topped with fresh vegetables, olives, tomatoes, and herbs.",
+  image: fast4,
+  price: 350,
+  originalPrice: 420,
+  brand: "IndiaEatz Collection",
+  rating: 4.6,
+  reviews: 710,
+  }
+];
+
+
+
+
+
+function FoodSection({ title, data }) {
+  const navigate = useNavigate();
+  const { toggleWishlist, isWishlisted } = useCart();
 
   return (
     <section className="cards-section">
-      <h2 className="cards-heading">VEG Special</h2>
+      <h2 className="cards-heading">{title}</h2>
 
       <p className="cards-subtitle">
         Discover something delicious for every craving.
       </p>
 
       <div className="cards-container">
-        {cardData.map((card) => (
+        {data.map((card) => (
           <div className="food-card" key={card.id}>
 
             <div className="card-image-container">
@@ -84,14 +189,10 @@ function Cards() {
 
               <button
                 type="button"
-                className={`wishlist-btn ${isWishlisted(card.id) ? "active" : ""
-                  }`}
+                className={`wishlist-btn ${
+                  isWishlisted(card.id) ? "active" : ""
+                }`}
                 onClick={() => toggleWishlist(card)}
-                aria-label={
-                  isWishlisted(card.id)
-                    ? "Remove from wishlist"
-                    : "Add to wishlist"
-                }
               >
                 ♥
               </button>
@@ -111,6 +212,7 @@ function Cards() {
                   {card.reviews}+ Reviews
                 </span>
               </div>
+
               <div className="card-price">
                 <span className="current-price">
                   ₹{card.price}
@@ -120,7 +222,7 @@ function Cards() {
                   ₹{card.originalPrice}
                 </span>
               </div>
-           </div>
+            </div>
 
           </div>
         ))}
@@ -134,9 +236,20 @@ function Cards() {
           Explore More →
         </button>
       </div>
+    </section>
+  );
+}
 
 
-    </section >
+function Cards() {
+  return (
+    <>
+      <FoodSection title="VEG Special" data={cardData} />
+
+      <FoodSection title="NON-VEG Special" data={nonVegData} />
+
+      <FoodSection title="FAST FOOD Special" data={fastFoodData} />
+    </>
   );
 }
 
