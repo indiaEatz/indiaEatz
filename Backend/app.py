@@ -20,6 +20,9 @@ from apps.products.product import product_bp
 # Categories API import
 from app.categories.category_routes import category_bp
 
+#Cart API import
+from app.cart.cart_routes import cart_bp
+from app.cart.cart_model import Cart, CartItem
 
 # Create Flask application
 app = Flask(__name__)
@@ -46,6 +49,8 @@ app.register_blueprint(
     category_bp,
     url_prefix="/api/categories"
 )
+
+app.register_blueprint(cart_bp)
 
 
 # Home route
