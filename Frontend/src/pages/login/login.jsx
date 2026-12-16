@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./login.css";
 import { loginSchema } from "../../utils/schemas";
@@ -11,28 +11,85 @@ const initialValues = {
 };
 
 function Login() {
+  const [alertData, setAlertData] = useState(null);
 
   const formik = useFormik({
     initialValues: initialValues,
     validationSchema: loginSchema,
 
-    onSubmit: async (values, { setFieldError }) => {
+    onSubmit: async (values) => {
 
-      // Backend login integration will be added here.
+      console.log("Login details:", values);
 
-      // Temporary example for testing
-      const isPasswordCorrect = false;
-
-      if (!isPasswordCorrect) {
-        setFieldError("password", "Incorrect password");
+      // Demo condition for testing failed login
+      if (values.email.toLowerCase().includes("fail")) {
+        setAlertData({
+          type: "error",
+          title: "Login Failed!",
+          message: "Invalid email or password. Please try again.",
+        });
       } else {
-        console.log("Login successful", values);
+        setAlertData({
+          type: "success",
+          title: "Login Successful!",
+          message: "Welcome back to IndiaEatz!",
+        });
       }
     },
   });
 
+  // Handle both valid and invalid form submissions
+  const handleLoginSubmit = async (event) => {
+    event.preventDefault();
+
+    const errors = await formik.validateForm();
+
+    if (Object.keys(errors).length > 0) {
+
+      formik.setTouched({
+        email: true,
+        password: true,
+      });
+
+      setAlertData({
+        type: "error",
+        title: "Login Failed!",
+        message: "Please enter a valid email and password.",
+      });
+
+      return;
+    }
+
+    formik.handleSubmit(event);
+  };
+
   return (
     <div className="login-page">
+
+      {/* CUSTOM ALERT POPUP */}
+      {alertData && (
+        <div className="custom-alert-overlay">
+          <div className="custom-alert">
+
+            <div className={`alert-icon ${alertData.type}`}>
+              {alertData.type === "success" ? "✓" : "✕"}
+            </div>
+
+            <h2>{alertData.title}</h2>
+
+            <p>{alertData.message}</p>
+
+            <button
+              type="button"
+              className="alert-ok-btn"
+              onClick={() => setAlertData(null)}
+            >
+              OK
+            </button>
+
+          </div>
+        </div>
+      )}
 
       <div className="login-card">
 
@@ -48,7 +105,7 @@ function Login() {
           Enjoy delicious food with IndiaEatz.
         </p>
 
-        <form onSubmit={formik.handleSubmit} noValidate>
+        <form onSubmit={handleLoginSubmit} noValidate>
 
           {/* Email Field */}
           <div className="login-input-group">
@@ -84,14 +141,7 @@ function Login() {
               name="password"
               id="password"
               value={formik.values.password}
-              onChange={(e) => {
-                formik.handleChange(e);
-
-                // Clear previous incorrect password error
-                if (formik.errors.password === "Incorrect password") {
-                  formik.setFieldError("password", undefined);
-                }
-              }}
+              onChange={formik.handleChange}
               onBlur={formik.handleBlur}
             />
 

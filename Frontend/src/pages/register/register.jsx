@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./register.css";
 import { registerSchema } from "../../utils/schemas";
@@ -14,21 +14,78 @@ const initialValues = {
 };
 
 const Register = () => {
+  const [alertData, setAlertData] = useState(null);
 
   const formik = useFormik({
     initialValues: initialValues,
     validationSchema: registerSchema,
 
     onSubmit: (values) => {
-      console.log(
-        "🚀 ~ file: register.jsx ~ line 18 ~ Register ~ values",
-        values
-      );
+      // Frontend demo registration
+      console.log("Registration successful:", values);
+
+      setAlertData({
+        type: "success",
+        title: "Registration Successful!",
+        message: `Welcome to IndiaEatz, ${values.name}! Your details have been validated.`,
+      });
     },
   });
 
+  const handleRegisterSubmit = async (event) => {
+    event.preventDefault();
+
+    const errors = await formik.validateForm();
+
+    if (Object.keys(errors).length > 0) {
+      formik.setTouched({
+        name: true,
+        email: true,
+        phone: true,
+        password: true,
+        confirmPassword: true,
+      });
+
+      setAlertData({
+        type: "error",
+        title: "Registration Failed!",
+        message: "Please check all fields and correct the highlighted errors.",
+      });
+
+      return;
+    }
+
+    formik.handleSubmit(event);
+  };
+
   return (
     <div className="register-page">
+
+      {/* CUSTOM ALERT POPUP */}
+      {alertData && (
+        <div className="custom-alert-overlay">
+          <div className="custom-alert">
+
+            <div className={`alert-icon ${alertData.type}`}>
+              {alertData.type === "success" ? "✓" : "✕"}
+            </div>
+
+            <h2>{alertData.title}</h2>
+
+            <p>{alertData.message}</p>
+
+            <button
+              type="button"
+              className="alert-ok-btn"
+              onClick={() => setAlertData(null)}
+            >
+              OK
+            </button>
+
+          </div>
+        </div>
+      )}
+
       <div className="register-card">
 
         <div className="register-logo">
@@ -42,7 +99,7 @@ const Register = () => {
           Register now and explore delicious Indian food.
         </p>
 
-        <form onSubmit={formik.handleSubmit}>
+        <form onSubmit={handleRegisterSubmit} noValidate>
 
           {/* Full Name */}
           <div className="register-input-group">
