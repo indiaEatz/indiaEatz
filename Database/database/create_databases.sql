@@ -1,0 +1,3 @@
+CREATE DATABASE IF NOT EXISTS india_eatz;
+USE india_eatz;
+SHOW TABLES;
