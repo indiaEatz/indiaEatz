@@ -9,21 +9,19 @@ const initialValues = {
   name: "",
   email: "",
   phone: "",
+  pincode: "",
+  role: "",
   password: "",
   confirmPassword: "",
 };
 
 const Register = () => {
-
   const formik = useFormik({
     initialValues: initialValues,
     validationSchema: registerSchema,
 
     onSubmit: (values) => {
-      console.log(
-        "🚀 ~ file: register.jsx ~ line 18 ~ Register ~ values",
-        values
-      );
+      console.log("Registration Details:", values);
     },
   });
 
@@ -107,6 +105,74 @@ const Register = () => {
 
             {formik.touched.phone && formik.errors.phone && (
               <p className="error">{formik.errors.phone}</p>
+            )}
+          </div>
+
+          {/* Pincode */}
+          <div className="register-input-group">
+            <label htmlFor="pincode" className="input-label">
+              Pincode
+            </label>
+
+            <input
+              type="text"
+              placeholder="Enter 6-digit pincode"
+              name="pincode"
+              id="pincode"
+              maxLength="6"
+              autoComplete="postal-code"
+              value={formik.values.pincode}
+              onChange={formik.handleChange}
+              onBlur={formik.handleBlur}
+            />
+
+            {formik.touched.pincode && formik.errors.pincode && (
+              <p className="error">{formik.errors.pincode}</p>
+            )}
+          </div>
+
+          {/* Register As */}
+          <div className="register-input-group">
+            <label className="input-label">
+              Register As
+            </label>
+
+            <div className="role-options">
+
+              <label
+                className={`role-option ${formik.values.role === "customer" ? "selected" : ""
+                  }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="customer"
+                  checked={formik.values.role === "customer"}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                <span>Customer</span>
+              </label>
+
+              <label
+                className={`role-option ${formik.values.role === "seller" ? "selected" : ""
+                  }`}
+              >
+                <input
+                  type="radio"
+                  name="role"
+                  value="seller"
+                  checked={formik.values.role === "seller"}
+                  onChange={formik.handleChange}
+                  onBlur={formik.handleBlur}
+                />
+                <span>Seller</span>
+              </label>
+
+            </div>
+
+            {formik.touched.role && formik.errors.role && (
+              <p className="error">{formik.errors.role}</p>
             )}
           </div>
 

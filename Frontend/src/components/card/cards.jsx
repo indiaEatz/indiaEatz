@@ -19,7 +19,7 @@ import fast3 from "../../assets/images/fast3.png";
 import fast4 from "../../assets/images/fast4.png";
 
 
-const cardData = [
+export const cardData = [
   {
     id: 1,
     title: "Royal Indian Thali ",
@@ -66,7 +66,7 @@ const cardData = [
   },
 ];
 
-const nonVegData = [
+export const nonVegData = [
   {
     id: 5,
     title: "Chicken Curry",
@@ -113,7 +113,7 @@ const nonVegData = [
   }
 ];
 
-const fastFoodData = [
+export const fastFoodData = [
   {
     id: 9,
     title: "Veg Manchurian",
@@ -196,7 +196,7 @@ function FoodSection({ title, data }) {
                 ♥
               </button>
             </div>
-                
+
             <div className="card-content">
               <h3>{card.title}</h3>
 
@@ -204,13 +204,13 @@ function FoodSection({ title, data }) {
 
               <div className="card-rating">
                 <div>
-                   <span className="rating-badge">
-                  ★ {card.rating}
-                </span>
+                  <span className="rating-badge">
+                    ★ {card.rating}
+                  </span>
 
-                <span className="review-count">
-                  {card.reviews}+ Reviews
-                </span>
+                  <span className="review-count">
+                    {card.reviews}+ Reviews
+                  </span>
 
                 </div>
 
