@@ -90,9 +90,13 @@ const Register = () => {
 
       <div className="register-card">
 
-        <div className="register-logo">
+        {/* <div className="register-logo">
           <h1>India<span>Eatz</span></h1>
           <p>Join Our Food Community!</p>
+        </div> */}
+        <div className="login-logo">
+          <h1>India<span>Eatz</span></h1>
+          <p>Welcome Back!</p>
         </div>
 
         <h2>Create Your Account</h2>

@@ -70,6 +70,7 @@
   font-weight: 600;
   font-size: 13px;
   margin-bottom: 6px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 .register-input-group input:not([type="radio"]) {
