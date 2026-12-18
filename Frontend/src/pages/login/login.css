@@ -102,10 +102,15 @@ text-decoration: none;
   margin-top: 5px;
 }
 
-
+.login-btn{
+  width: 100%;
+  /* background: #fdd496; */
+  border:1px solid #fdd496;
+}
 .login-btn:hover {
-background: #e65c00;
+background: #e65c00 !important;
 transform: translateY(-2px);
+
 }
 
 .login-register-link {
