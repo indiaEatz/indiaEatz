@@ -102,7 +102,6 @@ function Login() {
 
         <p className="login-description">
           Enjoy delicious food with IndiaEatz.
-          Enjoy delicious food with IndiaEatz.
         </p>
 
         <form onSubmit={handleLoginSubmit} noValidate>
