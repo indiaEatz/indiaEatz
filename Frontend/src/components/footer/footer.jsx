@@ -1,6 +1,16 @@
-
 import React from "react";
 import "./footer.css";
+
+import {
+  FaLinkedinIn,
+  FaInstagram,
+  FaYoutube,
+  FaFacebookF,
+  FaApple,
+  FaGooglePlay
+} from "react-icons/fa";
+
+import { FaXTwitter } from "react-icons/fa6";
 
 const Footer = () => {
   return (
@@ -8,66 +18,121 @@ const Footer = () => {
 
       <div className="footer-container">
 
-        {/* Brand Section */}
-        <div className="footer-column brand">
-          <h2>IndiaEatZ<span></span></h2>
+        {/* Logo */}
+        <div className="footer-logo">
+          IndiaEatZ
+        </div>
+
+        {/* Footer Columns */}
+        <div className="footer-columns">
+
+          {/* IndiaEatZ */}
+          <div className="footer-column">
+            <h3>IndiaEatZ</h3>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/restaurants">Restaurants</a></li>
+              <li><a href="/offers">Offers</a></li>
+              <li><a href="/about">About Us</a></li>
+            </ul>
+          </div>
+
+          {/* Restaurants */}
+          <div className="footer-column">
+            <h3>For Restaurants</h3>
+            <ul>
+              <li><a href="/seller/register">Partner With Us</a></li>
+              <li><a href="/seller/login">Seller Login</a></li>
+              <li><a href="/seller/dashboard">Restaurant Dashboard</a></li>
+              <li><a href="/restaurant-support">Restaurant Support</a></li>
+            </ul>
+          </div>
+
+          {/* Delivery Partners */}
+          <div className="footer-column">
+            <h3>For Delivery Partners</h3>
+            <ul>
+              <li><a href="/delivery/register">Partner With Us</a></li>
+              <li><a href="/delivery/login">Delivery Login</a></li>
+              <li><a href="/delivery/support">Help & Support</a></li>
+            </ul>
+          </div>
+
+          {/* Learn More */}
+          <div className="footer-column">
+            <h3>Learn More</h3>
+            <ul>
+              <li><a href="/privacy">Privacy</a></li>
+              <li><a href="/security">Security</a></li>
+              <li><a href="/terms">Terms of Service</a></li>
+              <li><a href="/help">Help & Support</a></li>
+              <li><a href="/report">Report a Fraud</a></li>
+              <li><a href="/blog">Blog</a></li>
+            </ul>
+          </div>
+
+          {/* Social Links */}
+          <div className="footer-column social-column">
+            <h3>Social Links</h3>
+
+            <div className="social-links">
+              <a href="https://linkedin.com" aria-label="LinkedIn">
+                <FaLinkedinIn />
+              </a>
+
+              <a href="https://instagram.com" aria-label="Instagram">
+                <FaInstagram />
+              </a>
+
+              <a href="https://youtube.com" aria-label="YouTube">
+                <FaYoutube />
+              </a>
+
+              <a href="https://facebook.com" aria-label="Facebook">
+                <FaFacebookF />
+              </a>
+
+              <a href="https://x.com" aria-label="X">
+                <FaXTwitter />
+              </a>
+            </div>
+
+            {/* App Store */}
+            <div className="store-button">
+              <FaApple className="store-icon" />
+              <span>
+                <small>Download on the</small>
+                App Store
+              </span>
+            </div>
+
+            {/* Google Play */}
+            <div className="store-button">
+              <FaGooglePlay className="play-icon" />
+              <span>
+                <small>GET IT ON</small>
+                Google Play
+              </span>
+            </div>
+
+          </div>
+
+        </div>
+
+        {/* Bottom Footer */}
+        <div className="footer-bottom">
+
           <p>
-            Your one-stop destination for online shopping.
-            Discover quality products at the best prices.
+            By continuing past this page, you agree to our
+            Terms of Service, Cookie Policy, Privacy Policy
+            and Content Policies. All trademarks are properties
+            of their respective owners.
+            <br />
+            © 2026 IndiaEatZ. All rights reserved.
           </p>
 
-          <div className="social-links">
-            <a href="https://facebook.com">Facebook</a>
-            <a href="https://instagram.com">Instagram</a>
-            <a href="https://linkedin.com">LinkedIn</a>
-          </div>
         </div>
 
-        {/* Shopping Links */}
-        <div className="footer-column">
-          <h3>Shop</h3>
-          <ul>
-            <li><a href="/products">All Products</a></li>
-            <li><a href="/categories">Categories</a></li>
-            <li><a href="/new-arrivals">New Arrivals</a></li>
-            <li><a href="/best-sellers">Best Sellers</a></li>
-          </ul>
-        </div>
-
-        {/* Customer Support */}
-        <div className="footer-column">
-          <h3>Customer Support</h3>
-          <ul>
-            <li><a href="/contact">Contact Us</a></li>
-            <li><a href="/faq">FAQs</a></li>
-            <li><a href="/shipping">Shipping Policy</a></li>
-            <li><a href="/returns">Return & Refund</a></li>
-          </ul>
-        </div>
-
-        {/* Company */}
-        <div className="footer-column">
-          <h3>Company</h3>
-          <ul>
-            <li><a href="/about">About Us</a></li>
-            <li><a href="/privacy">Privacy Policy</a></li>
-            <li><a href="/terms">Terms & Conditions</a></li>
-            <li><a href="/careers">Careers</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      {/* Bottom Footer */}
-      <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} IndiaEatZ. All Rights Reserved.</p>
-
-        <div className="payment-methods">
-          <span>UPI</span>
-          <span>VISA</span>
-          <span>Mastercard</span>
-          <span>COD</span>
-        </div>
       </div>
 
     </footer>
