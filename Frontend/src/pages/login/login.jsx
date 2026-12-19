@@ -1,6 +1,6 @@
 
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./login.css";
 import { loginSchema } from "../../utils/schemas";
 import { useFormik } from "formik";
@@ -11,7 +11,7 @@ const initialValues = {
 };
 
 function Login() {
-
+const navigate = useNavigate();
   const formik = useFormik({
     initialValues: initialValues,
     validationSchema: loginSchema,
@@ -20,14 +20,37 @@ function Login() {
 
       // Backend login integration will be added here.
 
-      // Temporary example for testing
-      const isPasswordCorrect = false;
+     try {
+  const response = await fetch(
+    "http://127.0.0.1:5000/api/users/login",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        email: values.email,
+        password: values.password,
+      }),
+    }
+  );
 
-      if (!isPasswordCorrect) {
-        setFieldError("password", "Incorrect password");
-      } else {
-        console.log("Login successful", values);
-      }
+  const data = await response.json();
+
+  if (!response.ok) {
+    setFieldError("password", data.message || "Login failed");
+    return;
+  }
+
+  localStorage.setItem("token", data.token);
+  localStorage.setItem("user", JSON.stringify(data.user));
+
+  alert(data.welcome_message);
+  navigate("/");
+
+} catch (error) {
+  setFieldError("password", "Unable to connect to server");
+}
     },
   });
 
