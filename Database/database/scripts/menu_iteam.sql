@@ -65,3 +65,4 @@ VALUES
 (1, 5, 10, 'Gulab Jamun',
  'Traditional Indian sweet', 50.00, 60.00, 'available', 'active');
  SELECT * FROM menu_items;
+ 
