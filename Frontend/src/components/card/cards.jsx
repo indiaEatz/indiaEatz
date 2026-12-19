@@ -1,5 +1,4 @@
-
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../context/cart-context";
 import "./cards.css";
@@ -18,12 +17,12 @@ import fast2 from "../../assets/images/fast2.png";
 import fast3 from "../../assets/images/fast3.png";
 import fast4 from "../../assets/images/fast4.png";
 
-
 const cardData = [
   {
     id: 1,
     title: "Royal Indian Thali ",
-    description: " A delicious combo of traditional curries, dal, rice, and roti.A delicious combo of tradi",
+    description:
+      " A delicious combo of traditional curries, dal, rice, and roti.A delicious combo of tradi",
     image: veg1,
     price: 450,
     originalPrice: 550,
@@ -45,7 +44,8 @@ const cardData = [
   {
     id: 3,
     title: " Creamy Paneer Delight ",
-    description: "Soft paneer cubes cooked in a rich, creamy, and flavorful Indian gravy.",
+    description:
+      "Soft paneer cubes cooked in a rich, creamy, and flavorful Indian gravy.",
     image: veg3,
     price: 250,
     originalPrice: 300,
@@ -56,7 +56,8 @@ const cardData = [
   {
     id: 4,
     title: "Classic Chole Bhature",
-    description: "Spicy Punjabi-style chickpea curry served with hot, fluffy, golden bhature.",
+    description:
+      "Spicy Punjabi-style chickpea curry served with hot, fluffy, golden bhature.",
     image: veg4,
     price: 350,
     originalPrice: 420,
@@ -81,7 +82,8 @@ const nonVegData = [
   {
     id: 6,
     title: " Chicken Biryani",
-    description: "Fragrant basmati rice layered with spicy chicken and aromatic herbs.",
+    description:
+      "Fragrant basmati rice layered with spicy chicken and aromatic herbs.",
     image: nonv2,
     price: 350,
     originalPrice: 420,
@@ -110,14 +112,15 @@ const nonVegData = [
     brand: "IndiaEatz Collection",
     rating: 4.6,
     reviews: 710,
-  }
+  },
 ];
 
 const fastFoodData = [
   {
     id: 9,
     title: "Veg Manchurian",
-    description: "Crispy vegetable balls tossed in spicy, tangy Indo-Chinese sauce.",
+    description:
+      "Crispy vegetable balls tossed in spicy, tangy Indo-Chinese sauce.",
     image: fast1,
     price: 350,
     originalPrice: 420,
@@ -128,7 +131,8 @@ const fastFoodData = [
   {
     id: 10,
     title: "Street Style Hakka Noodles",
-    description: "Delicious noodles stir-fried with fresh vegetables and savory sauces.",
+    description:
+      "Delicious noodles stir-fried with fresh vegetables and savory sauces.",
     image: fast2,
     price: 350,
     originalPrice: 420,
@@ -139,7 +143,8 @@ const fastFoodData = [
   {
     id: 11,
     title: "Cheesy Supreme Burger",
-    description: "Soft burger layered with cheese, fresh lettuce, and special sauce.",
+    description:
+      "Soft burger layered with cheese, fresh lettuce, and special sauce.",
     image: fast3,
     price: 350,
     originalPrice: 420,
@@ -150,19 +155,16 @@ const fastFoodData = [
   {
     id: 12,
     title: "Italian Garden Pizza",
-    description: "Cheesy pizza topped with fresh vegetables, olives, tomatoes, and herbs.",
+    description:
+      "Cheesy pizza topped with fresh vegetables, olives, tomatoes, and herbs.",
     image: fast4,
     price: 350,
     originalPrice: 420,
     brand: "IndiaEatz Collection",
     rating: 4.6,
     reviews: 710,
-  }
+  },
 ];
-
-
-
-
 
 function FoodSection({ title, data }) {
   const navigate = useNavigate();
@@ -179,24 +181,20 @@ function FoodSection({ title, data }) {
       <div className="cards-container">
         {data.map((card) => (
           <div className="food-card" key={card.id}>
-
             <div className="card-image-container">
-              <img
-                src={card.image}
-                alt={card.title}
-                className="card-image"
-              />
+              <img src={card.image} alt={card.title} className="card-image" />
 
               <button
                 type="button"
-                className={`wishlist-btn ${isWishlisted(card.id) ? "active" : ""
-                  }`}
+                className={`wishlist-btn ${
+                  isWishlisted(card.id) ? "active" : ""
+                }`}
                 onClick={() => toggleWishlist(card)}
               >
                 ♥
               </button>
             </div>
-                
+
             <div className="card-content">
               <h3>{card.title}</h3>
 
@@ -204,27 +202,16 @@ function FoodSection({ title, data }) {
 
               <div className="card-rating">
                 <div>
-                   <span className="rating-badge">
-                  ★ {card.rating}
-                </span>
+                  <span className="rating-badge">★ {card.rating}</span>
 
-                <span className="review-count">
-                  {card.reviews}+ Reviews
-                </span>
-
+                  <span className="review-count">{card.reviews}+ Reviews</span>
                 </div>
-
 
                 <div className="card-price">
-                  <span className="current-price">
-                    ₹{card.price}
-                  </span>
+                  <span className="current-price">₹{card.price}</span>
 
-                  <span className="original-price">
-                    ₹{card.originalPrice}
-                  </span>
+                  <span className="original-price">₹{card.originalPrice}</span>
                 </div>
-
               </div>
 
               {/* <div className="card-price">
@@ -237,16 +224,12 @@ function FoodSection({ title, data }) {
                   </span>
                 </div> */}
             </div>
-
           </div>
         ))}
       </div>
 
       <div className="cards-footer">
-        <button
-          className="view-all-btn"
-          onClick={() => navigate("/menu")}
-        >
+        <button className="view-all-btn" onClick={() => navigate("/menu")}>
           Explore More →
         </button>
       </div>
@@ -254,16 +237,42 @@ function FoodSection({ title, data }) {
   );
 }
 
-
 function Cards() {
+  const [products, setProducts] = useState([]);
+
+  const [loading, setLoading] = useState(true);
+
+  const [error, setError] = useState("");
+  useEffect(() => {
+    fetch("http://127.0.0.1:5000/api/products/")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Unable to fetch products");
+        }
+        return response.json();
+      })
+
+      .then((data) => {
+        console.log("Backend Products:", data);
+
+        setProducts(data.products);
+      })
+
+      .catch((error) => {
+        console.log("API Error:", error);
+
+        setError(error.message);
+      })
+
+      .finally(() => {
+        setLoading(false);
+      });
+  }, []);
+
   return (
-    <>
-      <FoodSection title="VEG Special" data={cardData} />
-
-      <FoodSection title="NON-VEG Special" data={nonVegData} />
-
-      <FoodSection title="FAST FOOD Special" data={fastFoodData} />
-    </>
+    <div>
+      <h2>Products</h2>
+    </div>
   );
 }
 
