@@ -1,2 +1,2 @@
 # Products API package
-from .product import product_bp
+from apps.products.product_routes import product_bp

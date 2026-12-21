@@ -16,7 +16,7 @@ from apps.auth.registration import registration_routes
 from apps.auth.login import login_routes
 
 # Product API import
-from apps.products.product import product_bp
+from apps.products import product_bp
 
 
 app = Flask(__name__)
