@@ -1,7 +1,7 @@
 
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import ScrollToTop from "./ScrollToTop";
 import Navbar from "./components/navbar/navbar";
 
 import Home from "./pages/home/home";
@@ -24,6 +24,7 @@ function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+      <ScrollToTop />
         <Navbar />
 
         <Routes>
