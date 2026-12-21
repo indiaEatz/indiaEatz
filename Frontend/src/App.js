@@ -1,7 +1,7 @@
 
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-
+import ScrollToTop from "./ScrollToTop";
 import Navbar from "./components/navbar/navbar";
 
 import Home from "./pages/home/home";
@@ -18,17 +18,19 @@ import Wishlist from "./pages/wishlist/wishlist";
 import Footer from "./components/footer/footer";
 
 import { CartProvider } from "./context/cart-context";
+import Product from "./pages/product/product";
 
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+      <ScrollToTop />
         <Navbar />
 
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route path="/menu" element={<Menu />} />
+          <Route path="/menu" element={<Product />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
@@ -37,6 +39,7 @@ function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/order-history" element={<OrderHistory />} />
           <Route path="/wishlist" element={<Wishlist />} />
+          {/* <Route path="/product" element={<Product />} /> */}
         </Routes>
         <Footer />
       </BrowserRouter>
