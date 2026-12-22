@@ -8,13 +8,22 @@ from auth import auth_bp, bcrypt
 app = Flask(__name__)
 app.config.from_object(Config)
 
-CORS(app)  # lets your React app call the API
+CORS(
+    app,
+    resources={r"/*": {"origins": "http://localhost:3000"}},
+    supports_credentials=True
+) # lets your React app call the API
 db.init_app(app)
 bcrypt.init_app(app)
 JWTManager(app)
 app.register_blueprint(auth_bp)
 @app.route("/")
 def home():
+    return {
+        "message": "IndiaEatZ Backend is Running Successfully!"
+    }
+@app.route("/test-cors")
+def test_cors():
     # Data base connection
     return {
         "message": "IndiaEatZ Backend is Running Successfully!"
