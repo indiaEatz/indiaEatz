@@ -18,6 +18,10 @@ from apps.auth.login import login_routes
 # Product API import
 from apps.products import product_bp
 
+# seller 
+
+from apps.seller.seller_routes import seller_bp
+
 
 app = Flask(__name__)
 
@@ -35,6 +39,12 @@ jwt = JWTManager(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(login_bp)
 app.register_blueprint(product_bp)
+
+# Seller Management API
+app.register_blueprint(
+    seller_bp,
+    url_prefix="/api/seller"
+)
 
 @app.route("/")
 def home():

@@ -11,6 +11,9 @@
 /.pnp
 .pnp.js
 
+# Postman files
+postman/
+
 # testing
 /coverage
 
