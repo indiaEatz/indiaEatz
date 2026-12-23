@@ -1,27 +1,53 @@
+
 from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
+
 from config import Config
 from models import db
-from auth import auth_bp, bcrypt
+
+# Authentication imports
+from apps.auth.auth_common import auth_bp, bcrypt
+from apps.auth.login.login_routes import login_bp
+# Import registration module
+from apps.auth.registration import registration_routes
+
+# Import login module
+from apps.auth.login import login_routes
+
+# Product API import
+from apps.products.product import product_bp
+
 
 app = Flask(__name__)
+
+# Load configuration
 app.config.from_object(Config)
 
-CORS(app)  # lets your React app call the API
+# Initialize extensions
+CORS(app)
 db.init_app(app)
 bcrypt.init_app(app)
-JWTManager(app)
+jwt = JWTManager(app)
+
+
+# Register Blueprints
 app.register_blueprint(auth_bp)
+app.register_blueprint(login_bp)
+app.register_blueprint(product_bp)
+
 @app.route("/")
 def home():
-    # Data base connection
     return {
+        "success": True,
         "message": "IndiaEatZ Backend is Running Successfully!"
     }
+
+
+# Create database tables
 with app.app_context():
-    db.create_all() 
-    # fine for development; use Flask-Migrate later
+    db.create_all()
+
 
 if __name__ == "__main__":
     app.run(debug=True)

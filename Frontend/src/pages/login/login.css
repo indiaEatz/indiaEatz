@@ -28,6 +28,7 @@ margin-bottom: 30px;
 color: #f47700;
 font-size: 35px;
 margin-bottom: 8px;
+font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 .login-logo h1 span {
@@ -37,6 +38,8 @@ color: #ff4829;
 .login-logo p {
 color: #49301f;
 font-size: 17px;
+margin-top: 0px !important;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 .login-card h2 {
@@ -61,8 +64,9 @@ margin-bottom: 20px;
 color: #49301f;
 font-weight: 600;
 margin-bottom: 8px;
+/* text-align: center; */
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
-
 .login-input-group input {
 padding: 14px;
 border: 1px solid #ffd7a8;
@@ -102,10 +106,15 @@ text-decoration: none;
   margin-top: 5px;
 }
 
-
+.login-btn{
+  width: 100%;
+  /* background: #fdd496; */
+  border:1px solid #fdd496;
+}
 .login-btn:hover {
-background: #e65c00;
+background: #e65c00 !important;
 transform: translateY(-2px);
+
 }
 
 .login-register-link {
@@ -113,6 +122,7 @@ text-align: center;
 margin-top: 25px;
 color: #49301f;
 font-size: 14px;
+font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 
 .login-register-link a {
