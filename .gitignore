@@ -11,6 +11,9 @@
 # production
 /build
 
+# Postman files
+postman/
+
 # misc
 .DS_Store
 .env.local

@@ -15,15 +15,15 @@ import apps.registeration
 from apps.products.product import product_bp
 
 # Categories API
-from app.categories.category_routes import category_bp
+from Backend.apps.categories.category_routes import category_bp
 
 # Cart API
-from app.cart.cart_routes import cart_bp
-from app.cart.cart_model import Cart, CartItem
+from Backend.apps.cart.cart_routes import cart_bp
+from Backend.apps.cart.cart_model import Cart, CartItem
 
 # Order API
-from app.orders.order_routes import order_bp
-from app.orders.order_model import create_order_tables
+from Backend.apps.orders.order_routes import order_bp
+from Backend.apps.orders.order_model import create_order_tables
 
 # Create Flask application
 app = Flask(__name__)
