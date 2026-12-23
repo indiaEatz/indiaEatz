@@ -1,3 +1,4 @@
+
 .order-history-page {
   min-height: 80vh;
   padding: 40px 7%;
@@ -115,6 +116,13 @@
   color: #ff4b2b;
 }
 
+/* Action Buttons */
+.order-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
 .order-card-footer button,
 .no-orders button {
   background: #ff4b2b;
@@ -124,11 +132,23 @@
   border-radius: 7px;
   cursor: pointer;
   font-weight: 600;
+  transition: 0.3s ease;
 }
 
 .order-card-footer button:hover,
 .no-orders button:hover {
   background: #e63d20;
+}
+
+/* View Details Button */
+.order-card-footer .view-details-btn {
+  background: white;
+  color: #ff4b2b;
+  border: 1px solid #ff4b2b;
+}
+
+.order-card-footer .view-details-btn:hover {
+  background: #fff0ec;
 }
 
 .no-orders {
@@ -184,5 +204,14 @@
 
   .order-card-footer {
     flex-direction: column;
+  }
+
+  .order-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .order-actions button {
+    width: 100%;
   }
 }

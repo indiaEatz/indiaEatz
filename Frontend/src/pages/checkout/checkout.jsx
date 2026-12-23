@@ -12,6 +12,7 @@ function Checkout() {
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [placedOrder, setPlacedOrder] = useState(null);
 
+  // Place Order
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -31,6 +32,7 @@ function Checkout() {
       pincode: formData.get("pincode"),
     };
 
+    // Create new order
     const newOrder = {
       id: `IE${Date.now()}`,
       date: new Date().toLocaleString("en-IN"),
@@ -41,66 +43,87 @@ function Checkout() {
       status: "Order Placed",
     };
 
+    // Get previous orders
     const previousOrders = JSON.parse(
       localStorage.getItem("indiaEatzOrders") || "[]"
     );
 
+    // Save new order
     localStorage.setItem(
       "indiaEatzOrders",
       JSON.stringify([newOrder, ...previousOrders])
     );
 
+    // Update confirmation screen
     setPlacedOrder(newOrder);
-    clearCart();
-    setOrderPlaced(true);
 
-    // Save a snapshot before clearing the cart
-    setPlacedOrder({
-      customer,
-      items: [...cart],
-      total: cartTotal,
-      paymentMethod,
-    });
-
+    // Clear cart
     clearCart();
+
+    // Show success message
     setOrderPlaced(true);
   };
 
+  // Order Confirmation Screen
   if (orderPlaced && placedOrder) {
     return (
       <div className="checkout-page">
         <div className="order-success">
           <div className="success-icon">✓</div>
+
           <h1>Order Placed Successfully!</h1>
+
           <p>Thank you, {placedOrder.customer.name}!</p>
+
           <p>Your IndiaEatz order has been confirmed.</p>
 
           <div className="success-details">
             <p>
+              <strong>Order ID:</strong> {placedOrder.id}
+            </p>
+
+            <p>
+              <strong>Order Date:</strong> {placedOrder.date}
+            </p>
+
+            <p>
               <strong>Delivery Address:</strong>{" "}
-              {placedOrder.customer.address}, {placedOrder.customer.city},{" "}
+              {placedOrder.customer.address},{" "}
+              {placedOrder.customer.city},{" "}
               {placedOrder.customer.pincode}
             </p>
 
             <p>
-              <strong>Mobile:</strong> {placedOrder.customer.phone}
+              <strong>Mobile:</strong>{" "}
+              {placedOrder.customer.phone}
             </p>
 
             <p>
               <strong>Payment:</strong>{" "}
               {placedOrder.paymentMethod === "cod"
                 ? "Cash on Delivery"
-                : "UPI (demo only)"}
+                : "UPI (Demo only – payment not processed)"}
             </p>
 
             <p>
-              <strong>Total Paid / Due:</strong> ₹
-              {placedOrder.total.toLocaleString("en-IN")}
+              <strong>Order Status:</strong> {placedOrder.status}
+            </p>
+
+            <p>
+              <strong>Total Amount:</strong> ₹
+              {Number(placedOrder.total).toLocaleString("en-IN")}
             </p>
           </div>
 
           <button
             className="place-order-btn"
+            onClick={() => navigate("/order-history")}
+          >
+            View My Orders
+          </button>
+
+          <button
+            className="back-to-cart-btn"
             onClick={() => navigate("/menu")}
           >
             Continue Shopping
@@ -110,12 +133,15 @@ function Checkout() {
     );
   }
 
+  // Empty Cart Screen
   if (cart.length === 0) {
     return (
       <div className="checkout-page">
         <div className="empty-checkout">
           <h2>Your Cart is Empty!</h2>
+
           <p>Add some delicious food before checkout.</p>
+
           <button
             className="place-order-btn"
             onClick={() => navigate("/menu")}
@@ -127,9 +153,11 @@ function Checkout() {
     );
   }
 
+  // Checkout Screen
   return (
     <div className="checkout-page">
       <h1 className="checkout-heading">Checkout</h1>
+
       <p className="checkout-subtitle">
         Complete your details to place your order.
       </p>
@@ -190,7 +218,10 @@ function Checkout() {
             </div>
           </div>
 
-          <h2 className="payment-heading">Payment Method</h2>
+          {/* Payment Method */}
+          <h2 className="payment-heading">
+            Payment Method
+          </h2>
 
           <label className="payment-option">
             <input
@@ -212,7 +243,10 @@ function Checkout() {
             UPI (Demo only – payment not processed)
           </label>
 
-          <button type="submit" className="place-order-btn">
+          <button
+            type="submit"
+            className="place-order-btn"
+          >
             PLACE ORDER
           </button>
 
@@ -231,11 +265,16 @@ function Checkout() {
 
           {cart.map((item) => (
             <div className="checkout-item" key={item.id}>
-              <img src={item.image} alt={item.title} />
+              <img
+                src={item.image}
+                alt={item.title}
+              />
 
               <div className="checkout-item-info">
                 <h3>{item.title}</h3>
+
                 <p>Quantity: {item.quantity}</p>
+
                 <strong>
                   ₹
                   {(
@@ -255,7 +294,9 @@ function Checkout() {
 
           <div className="checkout-summary-row">
             <span>Subtotal</span>
-            <span>₹{cartTotal.toLocaleString("en-IN")}</span>
+            <span>
+              ₹{cartTotal.toLocaleString("en-IN")}
+            </span>
           </div>
 
           <div className="checkout-summary-row">
@@ -267,7 +308,10 @@ function Checkout() {
 
           <div className="checkout-total">
             <strong>Total Amount</strong>
-            <strong>₹{cartTotal.toLocaleString("en-IN")}</strong>
+
+            <strong>
+              ₹{cartTotal.toLocaleString("en-IN")}
+            </strong>
           </div>
         </div>
 
