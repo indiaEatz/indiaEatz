@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./order-history.css";
@@ -18,33 +19,50 @@ function OrderHistory() {
 
   return (
     <div className="order-history-page">
+
+      {/* Page Header */}
       <div className="order-history-header">
         <h1>My Orders</h1>
         <p>View your previous IndiaEatz orders.</p>
       </div>
 
+      {/* Empty Orders */}
       {orders.length === 0 ? (
         <div className="no-orders">
           <div className="no-orders-icon">🛍️</div>
+
           <h2>No Orders Yet</h2>
-          <p>Your placed orders will appear here.</p>
+
+          <p>You haven't placed any orders yet.
+            Explore our delicious menu and order your favourite food!</p>
+
           <button onClick={() => navigate("/menu")}>
             Explore Menu
           </button>
         </div>
       ) : (
+
+        /* Orders List */
         <div className="orders-list">
+
           {orders.map((order) => (
             <div className="order-card" key={order.id}>
+
+              {/* Order Header */}
               <div className="order-card-header">
                 <div>
                   <h3>Order #{order.id}</h3>
                   <p>{order.date}</p>
                 </div>
-                <span className="order-status">{order.status}</span>
+
+                <span className="order-status">
+                  {order.status}
+                </span>
               </div>
 
+              {/* Ordered Products */}
               <div className="order-items">
+
                 {order.items.map((item, index) => (
                   <div
                     className="order-item"
@@ -62,14 +80,18 @@ function OrderHistory() {
 
                     <strong>
                       {formatPrice(
-                        Number(item.price) * Number(item.quantity)
+                        Number(item.price) *
+                        Number(item.quantity)
                       )}
                     </strong>
                   </div>
                 ))}
+
               </div>
 
+              {/* Order Footer */}
               <div className="order-card-footer">
+
                 <div>
                   <p>
                     Payment:{" "}
@@ -77,17 +99,40 @@ function OrderHistory() {
                       ? "Cash on Delivery"
                       : "UPI (Demo)"}
                   </p>
-                  <h3>Total: {formatPrice(order.total)}</h3>
+
+                  <h3>
+                    Total: {formatPrice(order.total)}
+                  </h3>
                 </div>
 
-                <button onClick={() => navigate("/menu")}>
-                  Order Again
-                </button>
+                {/* Action Buttons */}
+                <div className="order-actions">
+
+                  <button
+                    className="view-details-btn"
+                    onClick={() =>
+                      navigate(`/order-details/${order.id}`)
+                    }
+                  >
+                    View Details
+                  </button>
+
+                  <button
+                    onClick={() => navigate("/menu")}
+                  >
+                    Order Again
+                  </button>
+
+                </div>
+
               </div>
+
             </div>
           ))}
+
         </div>
       )}
+
     </div>
   );
 }

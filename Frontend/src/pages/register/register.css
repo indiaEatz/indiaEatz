@@ -1,116 +1,193 @@
+/* Main Register Page */
 .register-page {
-min-height: 90vh;
-background-color: #fff9f0;
-display: flex;
-justify-content: center;
-align-items: center;
-padding: 40px 20px;
-box-sizing: border-box;
+  min-height: 90vh;
+  background-color: #fff9f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  box-sizing: border-box;
 }
 
+/* Register Card */
 .register-card {
-width: 100%;
-max-width: 450px;
-background-color: #ffffff;
-padding: 35px 40px;
-border-radius: 18px;
-box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-border-top: 6px solid #ff4829;
-box-sizing: border-box;
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.10);
+  border-top: 5px solid #ff4829;
+  box-sizing: border-box;
 }
 
+/* Logo */
 .register-logo {
-text-align: center;
-margin-bottom: 25px;
+  text-align: center;
+  margin-bottom: 16px;
 }
 
 .register-logo h1 {
-color: #f47700;
-font-size: 35px;
-margin-bottom: 8px;
+  color: #f47700;
+  font-size: 30px;
+  margin: 0 0 5px;
 }
 
 .register-logo h1 span {
-color: #ff4829;
+  color: #ff4829;
 }
 
 .register-logo p {
-color: #49301f;
-font-size: 16px;
+  color: #49301f;
+  font-size: 13px;
+  margin: 0;
 }
 
+/* Heading */
 .register-card h2 {
-text-align: center;
-color: #49301f;
-font-size: 24px;
+  text-align: center;
+  color: #49301f;
+  font-size: 21px;
+  margin: 12px 0 5px;
 }
 
 .register-description {
-text-align: center;
-color: #777;
-margin-bottom: 25px;
-font-size: 14px;
+  text-align: center;
+  color: #777;
+  margin-bottom: 18px;
+  font-size: 12px;
 }
 
+/* Input Groups */
 .register-input-group {
-display: flex;
-flex-direction: column;
-margin-bottom: 17px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
 }
 
-.register-input-group label {
-color: #49301f;
-font-weight: 600;
-margin-bottom: 8px;
+.register-input-group .input-label {
+  color: #49301f;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
-.register-input-group input {
-padding: 13px;
-border: 1px solid #ffd7a8;
-border-radius: 8px;
-outline: none;
-font-size: 14px;
-width: 100%;
-box-sizing: border-box;
-transition: 0.3s;
+.register-input-group input:not([type="radio"]) {
+  padding: 10px 12px;
+  border: 1px solid #ffd7a8;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: 0.3s;
 }
 
 .register-input-group input:focus {
-border-color: #f47700;
-box-shadow: 0 0 5px rgba(244, 119, 0, 0.25);
+  border-color: #f47700;
+  box-shadow: 0 0 5px rgba(244, 119, 0, 0.20);
 }
-.error {
-  color: red;
+
+/* Customer and Seller Options */
+.role-options {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.role-option {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #ffd7a8;
+  border-radius: 8px;
+  background-color: #fffaf5;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 0;
+}
+
+.role-option:hover {
+  border-color: #f47700;
+  background-color: #fff3e8;
+}
+
+.role-option.selected {
+  border: 1.5px solid #ff4829;
+  background-color: #fff0e3;
+}
+
+.role-option input[type="radio"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #ff4829;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.role-option span {
+  color: #49301f;
   font-size: 13px;
+  font-weight: 600;
+}
+
+/* Error Messages */
+.error {
+  color: #e53935;
+  font-size: 11px;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* Register Button */
+.register-btn {
+  width: 100%;
+  padding: 11px;
+  background-color: white;
+  color: #e06610;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
   margin-top: 5px;
 }
 
 .register-btn:hover {
-background: #e65c00;
-transform: translateY(-2px);
+  background: #e65c00;
+  transform: translateY(-2px);
 }
 
+/* Login Link */
 .register-login-link {
-text-align: center;
-margin-top: 23px;
-color: #49301f;
-font-size: 14px;
+  text-align: center;
+  margin-top: 17px;
+  color: #49301f;
+  font-size: 12px;
 }
 
 .register-login-link a {
-color: #f47700;
-font-weight: bold;
-text-decoration: none;
+  color: #f47700;
+  font-weight: bold;
+  text-decoration: none;
 }
 
 .register-login-link a:hover {
-text-decoration: underline;
+  text-decoration: underline;
 }
 
+/* Responsive */
 @media (max-width: 480px) {
-.register-card {
-padding: 25px;
-}
+  .register-card {
+    padding: 25px;
+  }
 }
 
 /* CUSTOM REGISTER ALERT */
